@@ -1,0 +1,36 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing_arg.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/26 10:44:47 by erifflar          #+#    #+#             */
+/*   Updated: 2026/03/27 14:21:20 by erifflar         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "codexion.h"
+
+int parse_int(char **argv)
+{
+    int i;
+    int j;
+
+    i = 1;
+    while(i <= 7)
+    {
+        j = 0;
+        while (argv[i][j])
+        {
+            if (!ft_isdigit(argv[i][j]))
+                return (0);
+            j++;
+        }
+        i++;
+    }
+    if (strcmp(argv[8], "fifo") && strcmp(argv[8], "edf"))
+        return (0);
+    return (1);
+}
+
