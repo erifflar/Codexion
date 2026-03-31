@@ -1,18 +1,36 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   parsing_arg.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/26 12:03:10 by erifflar          #+#    #+#             */
-/*   Updated: 2026/03/27 09:51:11 by erifflar         ###   ########.fr       */
+/*   Created: 2026/03/26 10:44:47 by erifflar          #+#    #+#             */
+/*   Updated: 2026/03/31 10:31:04 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_isdigit(int c)
+#include "../codexion.h"
+
+int parse_int(char **argv)
 {
-	if (c >= 48 && c <= 57)
-		return (1);
-	return (0);
+    int i;
+    int j;
+
+    i = 1;
+    while(i <= 7)
+    {
+        j = 0;
+        while (argv[i][j])
+        {
+            if (!ft_isdigit(argv[i][j]))
+                return (0);
+            j++;
+        }
+        i++;
+    }
+    if (strcmp(argv[8], "fifo") && strcmp(argv[8], "edf"))
+        return (0);
+    return (1);
 }
+

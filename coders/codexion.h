@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:31 by erifflar          #+#    #+#             */
-/*   Updated: 2026/03/28 17:14:23 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/03/31 15:55:30 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ typedef struct dongles
 
 typedef struct coders
 {
+    pthread_t thread_of_the_coding_man;
     int id;
     int dongles_owned;
     int compiled;
@@ -41,6 +42,7 @@ typedef struct coders
 
 typedef struct codexion
 {
+    coder *coders;
     int numbers_of_coders;
     int time_to_burnout;
     int time_to_compile;
@@ -58,5 +60,10 @@ dongle *init_dongle(program *prog);
 coder *init_coders(program *prog);
 int validate_compiling(coder *cod, program *prog);
 int monitoring(program *prog, coder *cod);
+void init_thread(program *codexion);
+void    join_thread(program *codexion);
+void *(*choose_scheduler(char *scheduler))(void *);
+void *fifo(void *arg);
+void *edf(void *arg);
 
 #endif

@@ -1,12 +1,21 @@
 CC = cc
 NAME = codexion.a
 CFLAGS = -Wall -Wextra -Werror
-SRC = parsing_arg.c fill_program.c dongles.c coders.c monitoring.c utils.c
+SRC =	utils/utils.c utils/parsing_arg.c utils/chooser.c \
+		init/init_dongles.c init/init_coders.c init/init_program.c init/init_thread.c \
+		scheduler/fifo.c scheduler/edf.c \
+		monitoring.c
 OBJ = $(SRC:.c=.o)
 
-all: $(NAME)
+all: $(NAME) $(EXEC)
 $(NAME): $(OBJ)
 	ar rcs $(NAME) $(OBJ)
+
+$(EXEC): main.c $(NAME)
+	$(CC) $(CFLAGS) main.c $(NAME) -o $(EXEC)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)
