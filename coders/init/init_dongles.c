@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:35 by erifflar          #+#    #+#             */
-/*   Updated: 2026/03/31 10:31:36 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/02 15:13:01 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,19 @@
 dongle *init_dongle(program *prog)
 {
     dongle *dong;
+    int i;
     
-    dong = malloc(sizeof(dongle));
+    i = 0;
+    dong = malloc(sizeof(dongle) * prog->numbers_of_coders);
     if (!dong)
         return (NULL);
-    dong->dongles = prog->numbers_of_coders;
-    dong->cooldown = prog->dongle_cooldown;
+    while(i < prog->numbers_of_coders)
+    {
+        dong->id = i + 1;
+        dong->cooldown = prog->dongle_cooldown;
+        pthread_mutex_init(&dong->mutex_lock, NULL);
+        i++;
+    }
     return (dong);
 }
 

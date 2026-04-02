@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 12:11:33 by erifflar          #+#    #+#             */
-/*   Updated: 2026/03/31 12:12:32 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/02 14:00:51 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,6 @@
 
 void *edf(void *arg)
 {
+    (void) arg;
     return (NULL);
 }

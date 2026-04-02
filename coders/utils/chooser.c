@@ -6,21 +6,24 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 10:52:03 by erifflar          #+#    #+#             */
-/*   Updated: 2026/03/31 12:19:35 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/02 17:13:14 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../codexion.h"
 
-void *(*choose_scheduler(char *scheduler))(void *)
+void *choose_scheduler(void *arg)
 {
-    if (strcmp(scheduler, "fifo") == 0)
+    coder *code;
+
+    code = (coder *)arg;
+    if (strcmp(code->prog->algo, "fifo") == 0)
     {
-        return (fifo);
+        return (fifo(arg));
     }
-    else if (strcmp(scheduler, "edf") == 0)
-    {
-        return (edf);
-    }
+    // else if (strcmp(scheduler, "edf") == 0)
+    // {
+    //     return (edf);
+    // }
     return (NULL);
 }

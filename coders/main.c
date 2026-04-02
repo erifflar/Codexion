@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:43 by erifflar          #+#    #+#             */
-/*   Updated: 2026/03/30 15:12:52 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/02 16:41:26 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,14 +27,15 @@ int main(int argc, char **argv)
     }
     if (parse_int(argv))
     {
+        memset(main_prog, 0, sizeof(program));
         main_prog = fill_program(argv);
-        dongles = init_dongle(main_prog);
-        cod = init_coders(main_prog);
-        if (monitoring(main_prog, cod))
+        init_thread(main_prog);
+        if (monitoring(main_prog, main_prog->coders))
         {
             printf("PROGRAM HAS STOP");
             return (0);
         }
+        if (choose_scheduler(main_prog))
         // int j = 0;
         // while(j < 10000)
         // {
@@ -47,7 +48,7 @@ int main(int argc, char **argv)
         //     printf("burn_out: %d\n\n", cod[j].burn_out);
         //     j++;
         // }
-        join_rifflart(main_prog);
+        join_thread(main_prog);
         return (0);
     }
 }

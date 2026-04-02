@@ -12,7 +12,7 @@ $(NAME): $(OBJ)
 	ar rcs $(NAME) $(OBJ)
 
 $(EXEC): main.c $(NAME)
-	$(CC) $(CFLAGS) main.c $(NAME) -o $(EXEC)
+	$(CC) $(CFLAGS) main.c $(NAME) -o -g $(EXEC)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@

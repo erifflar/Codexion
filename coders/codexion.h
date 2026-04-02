@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:31 by erifflar          #+#    #+#             */
-/*   Updated: 2026/03/31 15:55:30 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/02 15:02:28 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,21 @@
 #include <string.h>
 #include <unistd.h>
 
+typedef struct codexion program;
+
+
+
 typedef struct dongles
 {
-    int dongles;
+    int id;
     int cooldown;
+    int *coders_queue;
+    pthread_mutex_t mutex_lock;
 } dongle;
 
 typedef struct coders
 {
+    program *prog;
     pthread_t thread_of_the_coding_man;
     int id;
     int dongles_owned;
@@ -38,6 +45,8 @@ typedef struct coders
     int debuging;
     int refactoring;
     int burn_out;
+    dongle *dongle_l;
+    dongle *dongle_r;
 } coder;
 
 typedef struct codexion
@@ -57,13 +66,13 @@ int	ft_isdigit(int c);
 int parse_int(char **argv);
 program *fill_program(char **argv);
 dongle *init_dongle(program *prog);
-coder *init_coders(program *prog);
+coder *init_coders(program *prog, dongle **dongles);
 int validate_compiling(coder *cod, program *prog);
 int monitoring(program *prog, coder *cod);
 void init_thread(program *codexion);
 void    join_thread(program *codexion);
-void *(*choose_scheduler(char *scheduler))(void *);
-void *fifo(void *arg);
+void *choose_scheduler(void *arg);
+void *fifo();
 void *edf(void *arg);
 
 #endif
