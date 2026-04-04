@@ -23,9 +23,10 @@ dongle *init_dongle(program *prog)
         return (NULL);
     while(i < prog->numbers_of_coders)
     {
-        dong->id = i + 1;
-        dong->cooldown = prog->dongle_cooldown;
-        pthread_mutex_init(&dong->mutex_lock, NULL);
+        dong[i]->id = i + 1;
+        dong[i]->cooldown = prog->dongle_cooldown;
+         dong[i].coders_queue = NULL;
+        pthread_mutex_init(&dong[i].mutex_lock, NULL);
         i++;
     }
     return (dong);

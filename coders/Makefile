@@ -1,5 +1,5 @@
 CC = cc
-NAME = codexion.a
+NAME = codexion
 CFLAGS = -Wall -Wextra -Werror
 SRC =	utils/utils.c utils/parsing_arg.c utils/chooser.c \
 		init/init_dongles.c init/init_coders.c init/init_program.c init/init_thread.c \
@@ -7,12 +7,10 @@ SRC =	utils/utils.c utils/parsing_arg.c utils/chooser.c \
 		monitoring.c
 OBJ = $(SRC:.c=.o)
 
-all: $(NAME) $(EXEC)
-$(NAME): $(OBJ)
-	ar rcs $(NAME) $(OBJ)
+all: $(NAME)
 
-$(EXEC): main.c $(NAME)
-	$(CC) $(CFLAGS) main.c $(NAME) -o -g $(EXEC)
+$(NAME): $(OBJ)
+	$(CC) $(CFLAGS) $(OBJ) -pthread -o $(NAME)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@

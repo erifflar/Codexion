@@ -31,7 +31,7 @@ coder *init_coders(program *prog, dongle **dongles)
         result[i].refactoring = 0;
         result[i].burn_out = 0;
         result[i].dongle_l = dongles[i];
-        if (i == prog->numbers_of_coders)
+        if (i == prog->numbers_of_coders - 1)
             result[i].dongle_r = dongles[0];
         else
             result[i].dongle_r = dongles[i + 1];

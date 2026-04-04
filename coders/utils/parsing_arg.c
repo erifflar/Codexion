@@ -16,6 +16,7 @@ int parse_int(char **argv)
 {
     int i;
     int j;
+    int value;
 
     i = 1;
     while(i <= 7)
@@ -25,11 +26,14 @@ int parse_int(char **argv)
         {
             if (!ft_isdigit(argv[i][j]))
                 return (0);
+            value = atoi(argv[i])
+            if (value <= 0)
+                return (0);
             j++;
         }
         i++;
     }
-    if (strcmp(argv[8], "fifo") && strcmp(argv[8], "edf"))
+    if (strcmp(argv[8], "fifo") != 0 && strcmp(argv[8], "edf") != 0)
         return (0);
     return (1);
 }

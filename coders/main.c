@@ -27,8 +27,11 @@ int main(int argc, char **argv)
     }
     if (parse_int(argv))
     {
-        memset(main_prog, 0, sizeof(program));
         main_prog = fill_program(argv);
+        if (!main_prog) {
+            fprintf(stderr, "Error: allocation failed\n");
+            return (1);
+        }
         init_thread(main_prog);
         if (monitoring(main_prog, main_prog->coders))
         {

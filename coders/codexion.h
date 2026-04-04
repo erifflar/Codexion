@@ -32,7 +32,10 @@ typedef struct dongles
     int id;
     int cooldown;
     int *coders_queue;
+    int queue_size;
+    int queue_capacity;
     pthread_mutex_t mutex_lock;
+    pthread_cond_t  cond_var;
 } dongle;
 
 typedef struct coders
@@ -45,6 +48,7 @@ typedef struct coders
     int debuging;
     int refactoring;
     int burn_out;
+    int state;
     dongle *dongle_l;
     dongle *dongle_r;
 } coder;
