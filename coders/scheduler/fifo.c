@@ -12,29 +12,64 @@
 
 #include "../codexion.h"
 
-void *take_dongle(coder *coders, dongle *dongles)
+int take_dongle(coder *code, dongle *dong)
 {
-    if (!dongles->coders_queue)
+    pthread_mutex_lock(&dong->mutex_lock);
+    if (!dong->coders_queue)
     {
-        dongles->coders_queue = malloc(sizeof(int) * 2);
-        dongles->coders_queue[0] = coders->id;
-        dongles->coders_queue[1] = -1;
-        coders->dongles_owned++;
+        dong->coders_queue = malloc(sizeof(int) * 2);
+        if (!dong->coders_queue)
+        {
+            pthread_mutex_unlock(&dong->mutex_lock);
+            return (-1);
+        }
+        dong->coders_queue[0] = -1;
+        dong->coders_queue[1] = -1;
+        dong->queue_size = 0;
     }
-    else if (dongles->coders_queue[0] == coders->id)
+    if (dong->queue_size == 0)
     {
-        coders->dongles_owned++;
-        if (dongles->coders_queue[1] == -1)
-            dongles->coders_queue[0] = -1;
+        dong->coders_queue[0] = code->id;
+        dong->queue_size = 1;
+    }
+    else if (dong->queue_size == 1)
+    {
+        dong->coders_queue[1] = code->id;
+        dong->queue_size = 2;
+    }
+    else
+    {
+        pthread_mutex_unlock(&dong->mutex_lock);
+        return (-1);
+    }
+    while (dong->coders_queue[0] != code->id)
+    {
+        pthread_cond_wait(&dong->cond_var, &dong->mutex_lock);
+    }
+    printf("%d has taken a dongle\n", code->id);
+    fflush(stdout);
+    code->dongles_owned++;
+    pthread_mutex_unlock(&dong->mutex_lock);
+    return (0);
+}
+
+int give_back_dongle(coder *code, dongle *dong)
+{
+    pthread_mutex_lock(&dong->mutex_lock);
+    if (dong->coders_queue[0] == code->id)
+    {
+        if (dong->queue_size == 2)
+        {
+            dong->coders_queue[0] = dong->coders_queue[1];
+            dong->coders_queue[1] = -1;
+        }
         else
-            dongles->coders_queue[0] = dongles->coders_queue[1];
+            dong->coders_queue[0] = -1;
+        dong->queue_size--;
     }
-    else if (dongles->coders_queue[0] != coders->id)
-    {
-        if (dongles->coders_queue[1] == -1)
-            dongles->coders_queue[0] = coders->id;
-    }
-    return (NULL);
+    pthread_cond_broadcast(&dong->cond_var);
+    pthread_mutex_unlock(&dong->mutex_lock);
+    return (0);
 }
 
 void *fifo(void *arg)
@@ -42,10 +77,6 @@ void *fifo(void *arg)
     coder *code;
 
     code = (coder *)arg;
-    fprintf(stderr, "\nFIFO: PROGRAM IS CURRENTLY ACTIVE\n");
-    take_dongle(code, code->dongle_l);
-    fprintf(stderr, "\nFIFO: PROGRAM IS CURRENTLY ACTIVE\n");
-    take_dongle(code, code->dongle_r);
-    fprintf(stderr, "\nFIFO: PROGRAM IS CURRENTLY ACTIVE\n");
+    
     return (NULL);
 }
