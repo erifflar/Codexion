@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:31 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/13 09:25:34 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/13 10:59:08 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	ft_isdigit(int c);
 int parse_int(char **argv);
 program *fill_program(char **argv);
 dongle *init_dongle(program *prog);
-coder *init_coders(program *prog, dongle **dongles);
+coder *init_coders(program *prog, dongle *dongles);
 int validate_compiling(coder *cod, program *prog);
 int monitoring(program *prog, coder *cod);
 void init_thread(program *codexion);

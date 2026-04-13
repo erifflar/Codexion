@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:43 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/13 09:29:26 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/13 10:59:59 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ int main(int argc, char **argv)
             return (1);
         }
         init_thread(main_prog);
-        printf("BUG");
         if (monitoring(main_prog, main_prog->coders))
         {
             printf("PROGRAM HAS STOP");

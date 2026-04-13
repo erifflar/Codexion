@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/13 10:45:30 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/13 11:12:41 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ void *fifo(void *arg)
     {
         if (take_dongle(code, code->dongle_l) == -1)
             return (NULL);
-        if (take_dongle(code, code->dongle_l) == -1)
+        if (take_dongle(code, code->dongle_r) == -1)
         {
             give_back_dongle(code, code->dongle_l);
             return (NULL);
@@ -90,7 +90,16 @@ void *fifo(void *arg)
 
         give_back_dongle(code, code->dongle_l);
         give_back_dongle(code, code->dongle_r);
-
+        printf("%d has compiled\n", code->id);
+        usleep(code->prog->time_to_debug * 1000);
+        printf("%d has debugging\n", code->id);
+        usleep(code->prog->time_to_burnout * 1000);
+        printf("%d has refactoring\n", code->id);
+        if (monitoring(code->prog, code))
+        {
+            printf("PROGRAM HAS STOP");
+            return (0);
+        }
         code->burn_out++;
     }
     

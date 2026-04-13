@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/27 11:25:40 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/02 16:32:14 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/13 10:58:58 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,6 @@ program *fill_program(char **argv)
     prog->dongle_cooldown = atoi(argv[7]);
     prog->algo = argv[8];
     dongles = init_dongle(prog);
-    prog->coders = init_coders(prog, &dongles);
+    prog->coders = init_coders(prog, dongles);
     return (prog);
 }
