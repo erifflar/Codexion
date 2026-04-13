@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/28 16:43:23 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/02 16:28:58 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/13 11:37:06 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,12 +41,18 @@ int monitoring(program *prog, coder *cod)
     j = prog->numbers_of_coders;
     i = 0;
     validate = 0;
-    if (validate_compiling(cod, prog))
+    if (validate_compiling(prog->coders, prog))
+    {
         return (1);
+    }
     while(i < j)
     {
         if (cod[i].burn_out > 0)
+        {
+            printf("%d has burn out\n", cod[i].id);
+            fflush(stdout);
             return(1);
+        }
         i++;
     }
     return (0);

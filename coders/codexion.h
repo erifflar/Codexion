@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:31 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/13 10:59:08 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/13 11:24:10 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ typedef struct codexion
     int number_of_compiles_required;
     int dongle_cooldown;
     char *algo;
+    pthread_mutex_t stop_mutex;
 } program;
 
 int	ft_isdigit(int c);

@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:43 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/13 10:59:59 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/13 11:32:48 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,11 +31,6 @@ int main(int argc, char **argv)
             return (1);
         }
         init_thread(main_prog);
-        if (monitoring(main_prog, main_prog->coders))
-        {
-            printf("PROGRAM HAS STOP");
-            return (0);
-        }
         // int j = 0;
         // while(j < 10000)
         // {
@@ -49,6 +44,9 @@ int main(int argc, char **argv)
         //     j++;
         // }
         join_thread(main_prog);
+        pthread_mutex_destroy(&main_prog->stop_mutex);
+        free(main_prog->coders);
+        free(main_prog);
         return (0);
     }
 }
