@@ -1,10 +1,11 @@
 CC = cc
 NAME = codexion
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -g
 SRC =	utils/utils.c utils/parsing_arg.c utils/chooser.c \
 		init/init_dongles.c init/init_coders.c init/init_program.c init/init_thread.c \
 		scheduler/fifo.c scheduler/edf.c \
-		monitoring.c
+		monitoring.c \
+		main.c
 OBJ = $(SRC:.c=.o)
 
 all: $(NAME)

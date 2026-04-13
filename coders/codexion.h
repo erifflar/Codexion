@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:31 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/02 15:02:28 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/13 09:25:34 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ int monitoring(program *prog, coder *cod);
 void init_thread(program *codexion);
 void    join_thread(program *codexion);
 void *choose_scheduler(void *arg);
-void *fifo();
+void *fifo(void *arg);
 void *edf(void *arg);
 
 #endif

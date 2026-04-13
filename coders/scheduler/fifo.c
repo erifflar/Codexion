@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/02 17:12:42 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/13 10:45:30 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,22 @@ void *fifo(void *arg)
     coder *code;
 
     code = (coder *)arg;
+    while(code->burn_out < code->prog->time_to_burnout)
+    {
+        if (take_dongle(code, code->dongle_l) == -1)
+            return (NULL);
+        if (take_dongle(code, code->dongle_l) == -1)
+        {
+            give_back_dongle(code, code->dongle_l);
+            return (NULL);
+        }
+        usleep(code->prog->time_to_compile * 1000);
+
+        give_back_dongle(code, code->dongle_l);
+        give_back_dongle(code, code->dongle_r);
+
+        code->burn_out++;
+    }
     
     return (NULL);
 }

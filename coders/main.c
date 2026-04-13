@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:43 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/02 16:41:26 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/13 09:29:26 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,6 @@ int main(int argc, char **argv)
 {
     int i;
     program *main_prog;
-    dongle *dongles;
-    coder *cod;
 
     i = 0;
     if (argc != 9)
@@ -33,12 +31,12 @@ int main(int argc, char **argv)
             return (1);
         }
         init_thread(main_prog);
+        printf("BUG");
         if (monitoring(main_prog, main_prog->coders))
         {
             printf("PROGRAM HAS STOP");
             return (0);
         }
-        if (choose_scheduler(main_prog))
         // int j = 0;
         // while(j < 10000)
         // {

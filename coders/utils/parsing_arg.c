@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:47 by erifflar          #+#    #+#             */
-/*   Updated: 2026/03/31 10:31:04 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/06 09:34:16 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int parse_int(char **argv)
         {
             if (!ft_isdigit(argv[i][j]))
                 return (0);
-            value = atoi(argv[i])
+            value = atoi(argv[i]);
             if (value <= 0)
                 return (0);
             j++;
