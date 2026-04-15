@@ -1,6 +1,6 @@
 CC = cc
 NAME = codexion
-CFLAGS = -Wall -Wextra -Werror -g
+CFLAGS = -Wall -Wextra -Werror -pthread
 SRC =	utils/utils.c utils/parsing_arg.c utils/chooser.c \
 		init/init_dongles.c init/init_coders.c init/init_program.c init/init_thread.c \
 		scheduler/fifo.c scheduler/edf.c \

@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 12:03:10 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/15 09:20:58 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/15 15:45:51 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,39 +31,42 @@ int print(char *message, coder *code)
 	return (1);
 }
 
-int make_dongle_on_cooldown(dongle *dongles, coder *code)
+int make_dongle_on_cooldown(dongle *dongles)
 {
 	pthread_mutex_lock(&dongles->mutex_lock);
-	usleep(code->prog->dongle_cooldown * 1000);
+	gettimeofday(&dongles->last_used_time, NULL);
     pthread_mutex_unlock(&dongles->mutex_lock);
 	return (1);
 }
 
-int stop_prog(coder *code)
+int stop_prog(program *prog)
 {
-	pthread_mutex_lock(&code->prog->stop_mutex);
-	code->prog->stop = 1;
-	pthread_mutex_unlock(&code->prog->stop_mutex);
+	pthread_mutex_lock(&prog->stop_mutex);
+	prog->stop = 1;
+	pthread_mutex_unlock(&prog->stop_mutex);
 	return (1);
 }
 
 int routine(coder *code)
 {
 	usleep(code->prog->time_to_compile * 1000);
+	if (code->prog->stop) return (1);
 	code->compiled++;
-	print("HAS COMPILED", code);
+	print("has compiled", code);
+	
 
 	give_back_dongle(code, code->dongle_l);
-	make_dongle_on_cooldown(code->dongle_l, code);
 	give_back_dongle(code, code->dongle_r);
-	make_dongle_on_cooldown(code->dongle_r, code);
+	if (code->prog->stop) return (1);
 
 	usleep(code->prog->time_to_debug * 1000);
-	code->debuging++;
-	print("HAS DEBUG", code);
+	if (code->prog->stop) return (1);
+	code->debugging++;
+	print("has debugging", code);
 
 	usleep(code->prog->time_to_refactor * 1000);
+	if (code->prog->stop) return (1);
 	code->refactoring++;
-	print("HAS REFACTORING", code);
+	print("has refactoring", code);
 	return (1);
 }

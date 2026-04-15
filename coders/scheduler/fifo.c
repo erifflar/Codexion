@@ -6,14 +6,38 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/15 09:37:09 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/15 15:46:10 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../codexion.h"
 
+int check_dongle_cooldown(dongle *dongle)
+{
+	struct timeval now;
+	long elapsed;
+
+	pthread_mutex_lock(&dongle->mutex_lock);
+	
+	gettimeofday(&now, NULL);
+	elapsed = (now.tv_sec - dongle->last_used_time.tv_sec) * 1000 + 
+	          (now.tv_usec - dongle->last_used_time.tv_usec) / 1000;
+	
+	if (elapsed < dongle->cooldown)
+	{
+		pthread_mutex_unlock(&dongle->mutex_lock);
+		usleep((dongle->cooldown - elapsed) * 1000);
+		pthread_mutex_lock(&dongle->mutex_lock);
+	}
+	
+	dongle->last_used_time = now;
+	pthread_mutex_unlock(&dongle->mutex_lock);
+	return (1);
+}
+
 int take_dongle(coder *code, dongle *dong)
 {
+    check_dongle_cooldown(dong);
     pthread_mutex_lock(&dong->mutex_lock);
     if (!dong->coders_queue)
     {
@@ -46,7 +70,8 @@ int take_dongle(coder *code, dongle *dong)
     {
         pthread_cond_wait(&dong->cond_var, &dong->mutex_lock);
     }
-    print("HAS TAKEN A DONGLE", code);
+    if (code->prog->stop) return (1);
+    print("has take a dongle", code);
     code->dongles_owned++;
     pthread_mutex_unlock(&dong->mutex_lock);
     return (0);
@@ -87,7 +112,7 @@ void *fifo(void *arg)
         }
         if (routine(code) == 0)
         {
-            stop_prog(code);
+            stop_prog(code->prog);
             return (0);
         }
     }

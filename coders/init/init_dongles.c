@@ -6,22 +6,22 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:35 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/14 10:09:05 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/15 15:31:22 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../codexion.h"
 
-dongle *init_dongle(program *prog)
+dongle  *init_dongles(program *prog)
 {
     dongle *dong;
     int i;
     
     i = 0;
-    dong = malloc(sizeof(dongle) * prog->numbers_of_coders);
+    dong = malloc(sizeof(dongle) * prog->number_of_coders);
     if (!dong)
         return (NULL);
-    while(i < prog->numbers_of_coders)
+    while(i < prog->number_of_coders)
     {
         dong[i].id = i + 1;
         dong[i].cooldown = prog->dongle_cooldown;
