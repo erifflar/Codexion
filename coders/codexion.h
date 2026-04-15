@@ -6,12 +6,9 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:31 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/13 11:24:10 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/15 09:34:25 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-
-
 
 
 #ifndef PUSH_SWAP_H
@@ -22,6 +19,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <sys/time.h>
 
 typedef struct codexion program;
 
@@ -64,6 +62,9 @@ typedef struct codexion
     int number_of_compiles_required;
     int dongle_cooldown;
     char *algo;
+    int stop;
+    struct timeval start_time;
+    pthread_t main;
     pthread_mutex_t stop_mutex;
 } program;
 
@@ -73,11 +74,15 @@ program *fill_program(char **argv);
 dongle *init_dongle(program *prog);
 coder *init_coders(program *prog, dongle *dongles);
 int validate_compiling(coder *cod, program *prog);
-int monitoring(program *prog, coder *cod);
+void *monitoring(void *arg);
 void init_thread(program *codexion);
 void    join_thread(program *codexion);
 void *choose_scheduler(void *arg);
 void *fifo(void *arg);
 void *edf(void *arg);
+int routine(coder *code);
+int give_back_dongle(coder *code, dongle *dong);
+int print(char *message, coder *code);
+int stop_prog(coder *code);
 
 #endif

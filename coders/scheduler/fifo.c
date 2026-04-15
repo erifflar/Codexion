@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/13 11:42:16 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/15 09:37:09 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,7 @@ int take_dongle(coder *code, dongle *dong)
     {
         pthread_cond_wait(&dong->cond_var, &dong->mutex_lock);
     }
-    printf("%d has taken a dongle\n", code->id);
-    fflush(stdout);
+    print("HAS TAKEN A DONGLE", code);
     code->dongles_owned++;
     pthread_mutex_unlock(&dong->mutex_lock);
     return (0);
@@ -77,7 +76,7 @@ void *fifo(void *arg)
     coder *code;
 
     code = (coder *)arg;
-    while(code->burn_out < code->prog->time_to_burnout)
+    while(code->prog->stop == 0)
     {
         if (take_dongle(code, code->dongle_l) == -1)
             return (NULL);
@@ -86,29 +85,11 @@ void *fifo(void *arg)
             give_back_dongle(code, code->dongle_l);
             return (NULL);
         }
-        usleep(code->prog->time_to_compile * 1000);
-
-        give_back_dongle(code, code->dongle_l);
-        give_back_dongle(code, code->dongle_r);
-
-        usleep(code->prog->time_to_compile * 1000);
-        code->compiled++;
-        printf("%d has compiled\n", code->id);
-
-        usleep(code->prog->time_to_debug * 1000);
-        code->debuging++;
-        printf("%d has debugging\n", code->id);
-
-        usleep(code->prog->time_to_refactor * 1000);
-        code->refactoring++;
-        printf("%d has refactoring\n", code->id);
-
-        if (monitoring(code->prog, code->prog->coders))
+        if (routine(code) == 0)
         {
-            printf("CODER: %d PROGRAM HAS STOP\n", code->id);
+            stop_prog(code);
             return (0);
         }
     }
-    
     return (NULL);
 }

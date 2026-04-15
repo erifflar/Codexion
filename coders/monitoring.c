@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/28 16:43:23 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/13 11:37:06 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/15 09:48:33 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,28 +32,30 @@ int validate_compiling(coder *cod, program *prog)
     return (0);
 }
 
-int monitoring(program *prog, coder *cod)
+void *monitoring(void *arg)
 {
-    int i;
-    int j;
-    int validate;
-    
-    j = prog->numbers_of_coders;
-    i = 0;
-    validate = 0;
-    if (validate_compiling(prog->coders, prog))
+    program *prog;
+    struct timeval now;
+    long time;
+
+    printf("AAAAAAAAAAAAAAAAA\n");
+    prog = (program *)arg;
+    while(1)
     {
-        return (1);
-    }
-    while(i < j)
-    {
-        if (cod[i].burn_out > 0)
+        gettimeofday(&now, NULL);
+        time = (now.tv_sec- prog->start_time.tv_sec) * 1000 + (now.tv_sec- prog->start_time.tv_sec) / 1000;
+        fprintf(stderr, "%ld/%d\n", time, prog->time_to_burnout);
+        fflush(stdout);
+        if (time >= prog->time_to_burnout)
         {
-            printf("%d has burn out\n", cod[i].id);
-            fflush(stdout);
-            return(1);
+            stop_prog(prog->coders);
+            return (NULL);
         }
-        i++;
+        if (validate_compiling(prog->coders, prog))
+        {
+            stop_prog(prog->coders);
+            return (NULL);
+        }
     }
-    return (0);
+    return (NULL);
 }
