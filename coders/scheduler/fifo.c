@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/15 15:46:10 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/16 11:06:17 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int check_dongle_cooldown(dongle *dongle)
 	return (1);
 }
 
-int take_dongle(coder *code, dongle *dong)
+int take_dongle_fifo(coder *code, dongle *dong)
 {
     check_dongle_cooldown(dong);
     pthread_mutex_lock(&dong->mutex_lock);
@@ -77,7 +77,7 @@ int take_dongle(coder *code, dongle *dong)
     return (0);
 }
 
-int give_back_dongle(coder *code, dongle *dong)
+int give_back_dongle_fifo(coder *code, dongle *dong)
 {
     pthread_mutex_lock(&dong->mutex_lock);
     if (dong->coders_queue[0] == code->id)
@@ -101,13 +101,13 @@ void *fifo(void *arg)
     coder *code;
 
     code = (coder *)arg;
-    while(code->prog->stop == 0)
+    while(get_stop(code->prog) == 0)
     {
-        if (take_dongle(code, code->dongle_l) == -1)
+        if (take_dongle_fifo(code, code->dongle_l) == -1)
             return (NULL);
-        if (take_dongle(code, code->dongle_r) == -1)
+        if (take_dongle_fifo(code, code->dongle_r) == -1)
         {
-            give_back_dongle(code, code->dongle_l);
+            give_back_dongle_fifo(code, code->dongle_l);
             return (NULL);
         }
         if (routine(code) == 0)

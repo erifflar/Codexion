@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:43 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/15 15:44:20 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/15 16:44:58 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ int main(int argc, char **argv)
             fprintf(stderr, "Error: allocation failed\n");
             return (1);
         }
-        printf("%d\n", main_prog->time_to_burnout);
         init_threads(main_prog);
         // int j = 0;
         // while(j < 10000)

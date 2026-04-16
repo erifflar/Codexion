@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/28 15:59:14 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/15 15:49:41 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/15 16:44:46 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,8 @@ coder *init_coders(program *prog, dongle *dongles)
             result[i].dongle_r = &dongles[0];
         else
             result[i].dongle_r = &dongles[i + 1];
-        i++;
         gettimeofday(&result[i].last_compiled_time, NULL);
+        i++;
     }
     return (result);
 }

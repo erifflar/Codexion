@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:35 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/15 15:31:22 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/16 15:36:22 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ dongle  *init_dongles(program *prog)
         dong[i].id = i + 1;
         dong[i].cooldown = prog->dongle_cooldown;
         dong[i].coders_queue = NULL;
+        dong[i].coders_queue_edf = NULL;
         dong[i].queue_size = 0;
         pthread_mutex_init(&dong[i].mutex_lock, NULL);
         pthread_cond_init(&dong[i].cond_var, NULL);

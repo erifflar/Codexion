@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/28 16:43:23 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/15 15:55:50 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/16 09:48:23 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int validate_compiling(coder *cod, program *prog)
     validate = 0;
     while(i < j)
     {
-        if ((cod[i].compiled >= prog->number_of_compiles_required) && (cod[i].debugging >= prog->number_of_compiles_required) && (cod[i].refactoring >= prog->number_of_compiles_required))
+        if ((cod[i].compiled >= prog->number_of_compiles_required))
             validate++;
         i++;
     }
@@ -41,7 +41,7 @@ void *monitoring(void *arg)
 
     prog = (program *)arg;
     i = 0;
-    while(prog->stop == 0)
+    while(get_stop(prog) == 0)
     {
         pthread_mutex_lock(&prog->stop_mutex);
         if (prog->stop)

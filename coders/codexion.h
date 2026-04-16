@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:31 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/15 15:49:00 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/16 13:40:01 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,19 @@
 
 typedef struct s_program program;
 
+typedef struct s_queue
+{
+    int                 coder_id;
+    long                deadline;
+    struct s_queue *next;
+}   queue;
+
 typedef struct s_dongle
 {
     int                 id;
     int                 cooldown;
     int                 *coders_queue;
+    queue               *coders_queue_edf; 
     int                 queue_size;
     int                 queue_capacity;
     pthread_mutex_t     mutex_lock;
@@ -80,9 +88,14 @@ void    *choose_scheduler(void *arg);
 void    *fifo(void *arg);
 void    *edf(void *arg);
 int     routine(coder *code);
-int     give_back_dongle(coder *code, dongle *dong);
+int     take_dongle_fifo(coder *code, dongle *dong);
+int     give_back_dongle_fifo(coder *code, dongle *dong);
+int     take_dongle_edf(coder *code, dongle *dong);
+int     give_back_dongle_edf(coder *code, dongle *dong);
 int     print(char *message, coder *code);
 int     stop_prog(program *prog);
 int     check_dongle_cooldown(dongle *dongle);
+int     get_stop(program *prog);
+
 
 #endif
