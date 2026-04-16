@@ -21,9 +21,9 @@ void *choose_scheduler(void *arg)
     {
         return (fifo(arg));
     }
-    // else if (strcmp(scheduler, "edf") == 0)
-    // {
-    //     return (edf);
-    // }
+    else if (strcmp(scheduler, "edf") == 0)
+    {
+        return (edf(arg));
+    }
     return (NULL);
 }

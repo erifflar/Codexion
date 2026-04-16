@@ -12,9 +12,45 @@
 
 #include "../codexion.h"
 
+long get_deadline(coder *code)
+{
+    long last_compile;
+    
+    last_compile = (code->last_compiled_time.tv_sec * 1000000 
+                           + code->last_compiled_time.tv_usec);
+    
+    return (last_compile + (code->prog->time_to_burnout * 1000));
+}
+
 int insert_in_queue_edf(dongle *dong, coder *code)
 {
-    return (1);
+    queue *new_queue;
+    queue *temp;
+    long deadline;
+    
+    new_queue = malloc(sizeof(queue));
+    deadline = get_deadline(code);
+    if (!new_queue)
+        return (-1);
+    
+    new_queue->coder_id = code->id;
+    new_queue->deadline = deadline;
+    new_queue->next = NULL;
+
+    if (!dong->coders_queue_edf || dong->coders_queue_edf->deadline > deadline)
+    {
+        new_queue->next = dong->coders_queue_edf;
+        dong->coders_queue_edf = new_queue;
+    }
+    else
+    {
+        temp = dong->coders_queue_edf;
+        while (temp->next && temp->next->deadline <= deadline)
+            temp = temp->next;
+        new_queue->next = temp->next;
+        temp->next = new_queue;
+    }
+    return (0);
 }
 
 int take_dongle_edf(coder *code, dongle *dong)
@@ -22,13 +58,11 @@ int take_dongle_edf(coder *code, dongle *dong)
     check_dongle_cooldown(dong);
     pthread_mutex_lock(&dong->mutex_lock);
     
-    if (!dong->coders_queue_edf)
+    if (insert_in_queue_edf(dong, code) == -1)
     {
-        
+        pthread_mutex_unlock(&dong->mutex_lock);
+        return (-1);
     }
-    
-    insert_in_queue_edf(dong, code);
-    
     while (dong->coders_queue_edf->coder_id != code->id)
     {
         pthread_cond_wait(&dong->cond_var, &dong->mutex_lock);
@@ -47,18 +81,17 @@ int take_dongle_edf(coder *code, dongle *dong)
 
 int give_back_dongle_edf(coder *code, dongle *dong)
 {
+    queue *temp;
+    
     pthread_mutex_lock(&dong->mutex_lock);
-    if (dong->coders_queue[0] == code->id)
+    
+    if (dong->coders_queue_edf && dong->coders_queue_edf->coder_id == code->id)
     {
-        if (dong->queue_size == 2)
-        {
-            dong->coders_queue[0] = dong->coders_queue[1];
-            dong->coders_queue[1] = -1;
-        }
-        else
-            dong->coders_queue[0] = -1;
-        dong->queue_size--;
+        temp = dong->coders_queue_edf;
+        dong->coders_queue_edf = dong->coders_queue_edf->next;
+        free(temp);
     }
+    
     pthread_cond_broadcast(&dong->cond_var);
     pthread_mutex_unlock(&dong->mutex_lock);
     return (0);
