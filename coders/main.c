@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:43 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/17 19:06:47 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/17 19:32:12 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	main(int argc, char **argv)
 	i = 0;
 	if (argc != 9)
 	{
-		printf("Error");
+		printf("Error too many argument or less than 8\n");
 		return (0);
 	}
 	if (parse_int(argv))
