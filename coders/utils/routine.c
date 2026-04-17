@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 09:32:09 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/17 19:22:52 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/17 19:38:25 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,10 @@ int	routine_fifo(t_coder *code)
 	usleep(code->prog->time_to_compile * 1000);
 	if (get_stop(code->prog))
 		return (0);
-	code->compiled++;
-	gettimeofday(&code->last_compiled_time, NULL);
+	pthread_mutex_lock(&code->prog->stop_mutex);
+    code->compiled++;
+    gettimeofday(&code->last_compiled_time, NULL);
+    pthread_mutex_unlock(&code->prog->stop_mutex);
 	give_back_dongle_fifo(code, code->dongle_l);
 	give_back_dongle_fifo(code, code->dongle_r);
 	if (get_stop(code->prog))
@@ -46,8 +48,10 @@ int	routine_edf(t_coder *code)
 		return (1);
 	print("is compiling", code);
 	usleep(code->prog->time_to_compile * 1000);
-	code->compiled++;
-	gettimeofday(&code->last_compiled_time, NULL);
+	pthread_mutex_lock(&code->prog->stop_mutex);
+    code->compiled++;
+    gettimeofday(&code->last_compiled_time, NULL);
+    pthread_mutex_unlock(&code->prog->stop_mutex);
 	give_back_dongle_edf(code, code->dongle_l);
 	give_back_dongle_edf(code, code->dongle_r);
 	if (get_stop(code->prog))
