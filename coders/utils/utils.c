@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 12:03:10 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/17 17:22:00 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/17 19:23:07 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,33 +19,43 @@ int	ft_isdigit(int c)
 	return (0);
 }
 
-int print(char *message, coder *code)
+int	print(char *message, t_coder *code)
 {
-	struct timeval now;
-	long time;
+	struct timeval	now;
+	long			time;
 
 	gettimeofday(&now, NULL);
-	time = (now.tv_sec - code->prog->start_time.tv_sec) * 1000 + (now.tv_usec - code->prog->start_time.tv_usec) / 1000;
+	time = (now.tv_sec - code->prog->start_time.tv_sec) * 1000
+		+ (now.tv_usec - code->prog->start_time.tv_usec) / 1000;
 	printf("%ld %d %s\n", time, code->id, message);
 	fflush(stdout);
 	return (1);
 }
 
-
-int stop_prog(program *prog)
+int	stop_prog(t_program *prog)
 {
+	int	i;
+
 	pthread_mutex_lock(&prog->stop_mutex);
 	prog->stop = 1;
 	pthread_mutex_unlock(&prog->stop_mutex);
+	i = 0;
+	while (i < prog->number_of_coders)
+	{
+		pthread_mutex_lock(&prog->coders[i].dongle_l->mutex_lock);
+		pthread_cond_broadcast(&prog->coders[i].dongle_l->cond_var);
+		pthread_mutex_unlock(&prog->coders[i].dongle_l->mutex_lock);
+		i++;
+	}
 	return (1);
 }
 
-int get_stop(program *prog)
+int	get_stop(t_program *prog)
 {
-    int stop;
+	int	stop;
 
-    pthread_mutex_lock(&prog->stop_mutex);
-    stop = prog->stop;
-    pthread_mutex_unlock(&prog->stop_mutex);
-    return (stop);
+	pthread_mutex_lock(&prog->stop_mutex);
+	stop = prog->stop;
+	pthread_mutex_unlock(&prog->stop_mutex);
+	return (stop);
 }
