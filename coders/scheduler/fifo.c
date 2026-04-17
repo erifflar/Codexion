@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/17 11:06:31 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/17 11:15:58 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,25 +17,21 @@ int check_dongle_cooldown(dongle *dongle)
 	struct timeval now;
 	long elapsed;
 
-	pthread_mutex_lock(&dongle->mutex_lock);
-	
 	gettimeofday(&now, NULL);
 	elapsed = (now.tv_sec - dongle->last_used_time.tv_sec) * 1000 + 
 	          (now.tv_usec - dongle->last_used_time.tv_usec) / 1000;
-	if (elapsed < dongle->cooldown)
-	{
-		pthread_mutex_unlock(&dongle->mutex_lock);
-		usleep((dongle->cooldown - elapsed) * 1000);
-		pthread_mutex_lock(&dongle->mutex_lock);
-	}
 	
-	pthread_mutex_unlock(&dongle->mutex_lock);
-	return (1);
+	return (elapsed >= dongle->cooldown);
 }
 
 int take_dongle_fifo(coder *code, dongle *dong)
 {
-    check_dongle_cooldown(dong);
+    while (!check_dongle_cooldown(dong))
+    {
+        usleep(100);
+        if (get_stop(code->prog))
+            return (1);
+    }
     pthread_mutex_lock(&dong->mutex_lock);
     if (!dong->coders_queue)
     {

@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/17 11:02:57 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/17 11:16:09 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,12 @@ int insert_in_queue_edf(dongle *dong, coder *code)
 
 int take_dongle_edf(coder *code, dongle *dong)
 {
-    check_dongle_cooldown(dong);
+    while (!check_dongle_cooldown(dong))
+    {
+        usleep(100);
+        if (get_stop(code->prog))
+            return (1);
+    }
     pthread_mutex_lock(&dong->mutex_lock);
     if (insert_in_queue_edf(dong, code) == -1)
     {
