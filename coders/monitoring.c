@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/28 16:43:23 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/16 09:48:23 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/17 10:33:04 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void *monitoring(void *arg)
             if (time > prog->time_to_burnout)
             {
                 stop_prog(prog);
-                print("has burnout", &prog->coders[i]);
+                print("burned out", &prog->coders[i]);
                 return (NULL);
             }
             i++;

@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 10:52:03 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/02 17:13:14 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/17 09:20:33 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void *choose_scheduler(void *arg)
     {
         return (fifo(arg));
     }
-    else if (strcmp(scheduler, "edf") == 0)
+    else if (strcmp(code->prog->algo, "edf") == 0)
     {
         return (edf(arg));
     }

@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 12:03:10 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/16 11:05:46 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/17 09:32:38 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,13 +31,6 @@ int print(char *message, coder *code)
 	return (1);
 }
 
-int make_dongle_on_cooldown(dongle *dongles)
-{
-	pthread_mutex_lock(&dongles->mutex_lock);
-	gettimeofday(&dongles->last_used_time, NULL);
-    pthread_mutex_unlock(&dongles->mutex_lock);
-	return (1);
-}
 
 int stop_prog(program *prog)
 {
@@ -55,33 +48,4 @@ int get_stop(program *prog)
     stop = prog->stop;
     pthread_mutex_unlock(&prog->stop_mutex);
     return (stop);
-}
-
-int routine(coder *code)
-{
-	usleep(code->prog->time_to_compile * 1000);
-	if (get_stop(code->prog))
-		return (1);
-	code->compiled++;
-	gettimeofday(&code->last_compiled_time, NULL);
-	print("has compiled", code);
-	
-
-	give_back_dongle_fifo(code, code->dongle_l);
-	give_back_dongle_fifo(code, code->dongle_r);
-	if (get_stop(code->prog))
-		return (1);
-
-	usleep(code->prog->time_to_debug * 1000);
-	if (get_stop(code->prog))
-		return (1);
-	code->debugging++;
-	print("has debugging", code);
-
-	usleep(code->prog->time_to_refactor * 1000);
-	if (get_stop(code->prog))
-		return (1);
-	code->refactoring++;
-	print("has refactoring", code);
-	return (1);
 }

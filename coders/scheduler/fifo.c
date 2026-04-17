@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/16 11:06:17 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/17 11:06:31 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ int check_dongle_cooldown(dongle *dongle)
 	gettimeofday(&now, NULL);
 	elapsed = (now.tv_sec - dongle->last_used_time.tv_sec) * 1000 + 
 	          (now.tv_usec - dongle->last_used_time.tv_usec) / 1000;
-	
 	if (elapsed < dongle->cooldown)
 	{
 		pthread_mutex_unlock(&dongle->mutex_lock);
@@ -30,7 +29,6 @@ int check_dongle_cooldown(dongle *dongle)
 		pthread_mutex_lock(&dongle->mutex_lock);
 	}
 	
-	dongle->last_used_time = now;
 	pthread_mutex_unlock(&dongle->mutex_lock);
 	return (1);
 }
@@ -71,7 +69,7 @@ int take_dongle_fifo(coder *code, dongle *dong)
         pthread_cond_wait(&dong->cond_var, &dong->mutex_lock);
     }
     if (code->prog->stop) return (1);
-    print("has take a dongle", code);
+    print("has taken a dongle", code);
     code->dongles_owned++;
     pthread_mutex_unlock(&dong->mutex_lock);
     return (0);
@@ -91,6 +89,7 @@ int give_back_dongle_fifo(coder *code, dongle *dong)
             dong->coders_queue[0] = -1;
         dong->queue_size--;
     }
+    gettimeofday(&dong->last_used_time, NULL);
     pthread_cond_broadcast(&dong->cond_var);
     pthread_mutex_unlock(&dong->mutex_lock);
     return (0);
@@ -110,7 +109,7 @@ void *fifo(void *arg)
             give_back_dongle_fifo(code, code->dongle_l);
             return (NULL);
         }
-        if (routine(code) == 0)
+        if (routine_fifo(code) == 0)
         {
             stop_prog(code->prog);
             return (0);

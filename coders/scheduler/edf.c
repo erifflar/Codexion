@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/16 13:53:12 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/17 11:02:57 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ int take_dongle_edf(coder *code, dongle *dong)
 {
     check_dongle_cooldown(dong);
     pthread_mutex_lock(&dong->mutex_lock);
-    
     if (insert_in_queue_edf(dong, code) == -1)
     {
         pthread_mutex_unlock(&dong->mutex_lock);
@@ -73,7 +72,7 @@ int take_dongle_edf(coder *code, dongle *dong)
         pthread_mutex_unlock(&dong->mutex_lock);
         return (1);
     }
-    print("has take a dongle", code);
+    print("has taken a dongle", code);
     code->dongles_owned++;
     pthread_mutex_unlock(&dong->mutex_lock);
     return (0);
@@ -82,7 +81,6 @@ int take_dongle_edf(coder *code, dongle *dong)
 int give_back_dongle_edf(coder *code, dongle *dong)
 {
     queue *temp;
-    
     pthread_mutex_lock(&dong->mutex_lock);
     
     if (dong->coders_queue_edf && dong->coders_queue_edf->coder_id == code->id)
@@ -91,7 +89,7 @@ int give_back_dongle_edf(coder *code, dongle *dong)
         dong->coders_queue_edf = dong->coders_queue_edf->next;
         free(temp);
     }
-    
+    gettimeofday(&dong->last_used_time, NULL);
     pthread_cond_broadcast(&dong->cond_var);
     pthread_mutex_unlock(&dong->mutex_lock);
     return (0);
@@ -111,7 +109,7 @@ void *edf(void *arg)
             give_back_dongle_edf(code, code->dongle_l);
             return (NULL);
         }
-        if (routine(code) == 0)
+        if (routine_edf(code) == 0)
         {
             stop_prog(code->prog);
             return (0);

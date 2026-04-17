@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:31 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/16 13:40:01 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/17 09:35:56 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,8 @@ void    join_threads(program *prog);
 void    *choose_scheduler(void *arg);
 void    *fifo(void *arg);
 void    *edf(void *arg);
-int     routine(coder *code);
+int     routine_fifo(coder *code);
+int     routine_edf(coder *code);
 int     take_dongle_fifo(coder *code, dongle *dong);
 int     give_back_dongle_fifo(coder *code, dongle *dong);
 int     take_dongle_edf(coder *code, dongle *dong);
