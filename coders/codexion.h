@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:31 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/17 09:35:56 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/17 16:04:30 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ typedef struct s_queue
 typedef struct s_dongle
 {
     int                 id;
-    int                 cooldown;
+    long long           cooldown;
     int                 *coders_queue;
     queue               *coders_queue_edf; 
     int                 queue_size;
@@ -97,6 +97,7 @@ int     print(char *message, coder *code);
 int     stop_prog(program *prog);
 int     check_dongle_cooldown(dongle *dongle);
 int     get_stop(program *prog);
+int     get_time_simulation(program *prog);
 
 
 #endif

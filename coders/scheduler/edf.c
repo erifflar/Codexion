@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/17 11:16:09 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/17 17:36:58 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,10 @@ long get_deadline(coder *code)
 {
     long last_compile;
     
-    last_compile = (code->last_compiled_time.tv_sec * 1000000 
+    last_compile = (code->last_compiled_time.tv_sec * 1000 
                            + code->last_compiled_time.tv_usec);
     
-    return (last_compile + (code->prog->time_to_burnout * 1000));
+    return (last_compile + code->prog->time_to_burnout);
 }
 
 int insert_in_queue_edf(dongle *dong, coder *code)
@@ -55,12 +55,6 @@ int insert_in_queue_edf(dongle *dong, coder *code)
 
 int take_dongle_edf(coder *code, dongle *dong)
 {
-    while (!check_dongle_cooldown(dong))
-    {
-        usleep(100);
-        if (get_stop(code->prog))
-            return (1);
-    }
     pthread_mutex_lock(&dong->mutex_lock);
     if (insert_in_queue_edf(dong, code) == -1)
     {
@@ -71,7 +65,6 @@ int take_dongle_edf(coder *code, dongle *dong)
     {
         pthread_cond_wait(&dong->cond_var, &dong->mutex_lock);
     }
-    
     if (get_stop(code->prog))
     {
         pthread_mutex_unlock(&dong->mutex_lock);
@@ -86,8 +79,11 @@ int take_dongle_edf(coder *code, dongle *dong)
 int give_back_dongle_edf(coder *code, dongle *dong)
 {
     queue *temp;
-    pthread_mutex_lock(&dong->mutex_lock);
+    long curr_time;
     
+    pthread_mutex_lock(&dong->mutex_lock);
+    curr_time = get_time_simulation(code->prog);
+    dong->cooldown = curr_time + code->prog->dongle_cooldown;
     if (dong->coders_queue_edf && dong->coders_queue_edf->coder_id == code->id)
     {
         temp = dong->coders_queue_edf;
