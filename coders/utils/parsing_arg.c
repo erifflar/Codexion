@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:47 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/18 16:16:31 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/18 18:57:30 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 static int	is_positive_number(char *str)
 {
 	int	i;
+	int	len;
 
 	i = 0;
 	if (!str[0])
@@ -25,6 +26,9 @@ static int	is_positive_number(char *str)
 			return (0);
 		i++;
 	}
+	len = strlen(str);
+	if (len > 10 || (len == 10 && strcmp(str, "2147483647") > 0))
+		return (0);
 	return (1);
 }
 

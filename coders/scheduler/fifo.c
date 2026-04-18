@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/18 16:21:24 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/18 18:57:21 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,20 @@ int	init_fifo_queue(t_dongle *dong, t_coder *code)
 
 int	wait_fifo_turn(t_dongle *dong, t_coder *code)
 {
-	while (dong->coders_queue[0] != code->id
+	while ((dong->coders_queue[0] != code->id
+			|| get_time_simulation(code->prog) < dong->cooldown)
 		&& get_stop(code->prog) == 0)
 	{
-		pthread_cond_wait(&dong->cond_var, &dong->mutex_lock);
+		if (dong->coders_queue[0] == code->id)
+		{
+			pthread_mutex_unlock(&dong->mutex_lock);
+			usleep(500);
+			pthread_mutex_lock(&dong->mutex_lock);
+		}
+		else
+		{
+			pthread_cond_wait(&dong->cond_var, &dong->mutex_lock);
+		}
 	}
 	if (get_stop(code->prog))
 		return (1);

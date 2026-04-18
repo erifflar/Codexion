@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/18 16:21:38 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/18 19:01:35 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,36 +14,48 @@
 
 int	insert_in_queue_edf(t_dongle *dong, t_coder *code)
 {
-	t_queue	*new_queue;
+	t_queue	*new_q;
 	t_queue	*temp;
-	long	deadline;
 
-	new_queue = malloc(sizeof(t_queue));
-	if (!new_queue)
+	new_q = malloc(sizeof(t_queue));
+	if (!new_q)
 		return (-1);
-	deadline = get_deadline(code);
-	new_queue->coder_id = code->id;
-	new_queue->deadline = deadline;
-	new_queue->next = NULL;
-	if (!dong->coders_queue_edf)
-		dong->coders_queue_edf = new_queue;
+	new_q->coder_id = code->id;
+	new_q->deadline = get_deadline(code);
+	new_q->next = NULL;
+	if (!dong->coders_queue_edf
+		|| new_q->deadline < dong->coders_queue_edf->deadline)
+	{
+		new_q->next = dong->coders_queue_edf;
+		dong->coders_queue_edf = new_q;
+	}
 	else
 	{
 		temp = dong->coders_queue_edf;
-		while (temp->next && temp->next->deadline <= deadline)
+		while (temp->next && temp->next->deadline <= new_q->deadline)
 			temp = temp->next;
-		new_queue->next = temp->next;
-		temp->next = new_queue;
+		new_q->next = temp->next;
+		temp->next = new_q;
 	}
 	return (0);
 }
 
 int	wait_edf_turn(t_dongle *dong, t_coder *code)
 {
-	while (dong->coders_queue_edf->coder_id != code->id
+	while ((dong->coders_queue_edf->coder_id != code->id
+			|| get_time_simulation(code->prog) < dong->cooldown)
 		&& get_stop(code->prog) == 0)
 	{
-		pthread_cond_wait(&dong->cond_var, &dong->mutex_lock);
+		if (dong->coders_queue_edf->coder_id == code->id)
+		{
+			pthread_mutex_unlock(&dong->mutex_lock);
+			usleep(500);
+			pthread_mutex_lock(&dong->mutex_lock);
+		}
+		else
+		{
+			pthread_cond_wait(&dong->cond_var, &dong->mutex_lock);
+		}
 	}
 	if (get_stop(code->prog))
 		return (1);
@@ -63,11 +75,6 @@ int	take_dongle_edf(t_coder *code, t_dongle *dong)
 		pthread_mutex_unlock(&dong->mutex_lock);
 		return (1);
 	}
-	if (handle_edf_cooldown(dong, code))
-	{
-		pthread_mutex_unlock(&dong->mutex_lock);
-		return (1);
-	}
 	print("has taken a dongle", code);
 	code->dongles_owned++;
 	pthread_mutex_unlock(&dong->mutex_lock);
@@ -76,20 +83,28 @@ int	take_dongle_edf(t_coder *code, t_dongle *dong)
 
 int	give_back_dongle_edf(t_coder *code, t_dongle *dong)
 {
-	t_queue	*temp;
-	long	curr_time;
+	t_queue	*curr;
+	t_queue	*prev;
 
 	pthread_mutex_lock(&dong->mutex_lock);
-	curr_time = get_time_simulation(code->prog);
-	dong->cooldown = curr_time + code->prog->dongle_cooldown;
-	if (dong->coders_queue_edf
-		&& dong->coders_queue_edf->coder_id == code->id)
+	dong->cooldown = get_time_simulation(code->prog)
+		+ code->prog->dongle_cooldown;
+	curr = dong->coders_queue_edf;
+	prev = NULL;
+	while (curr)
 	{
-		temp = dong->coders_queue_edf;
-		dong->coders_queue_edf = temp->next;
-		free(temp);
+		if (curr->coder_id == code->id)
+		{
+			if (prev)
+				prev->next = curr->next;
+			else
+				dong->coders_queue_edf = curr->next;
+			free(curr);
+			break ;
+		}
+		prev = curr;
+		curr = curr->next;
 	}
-	gettimeofday(&dong->last_used_time, NULL);
 	pthread_cond_broadcast(&dong->cond_var);
 	pthread_mutex_unlock(&dong->mutex_lock);
 	return (0);
