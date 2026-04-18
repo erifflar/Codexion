@@ -6,42 +6,54 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:47 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/17 19:31:28 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/18 15:10:32 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../codexion.h"
 
+static int	is_positive_number(char *str)
+{
+	int	i;
+
+	i = 0;
+	if (!str[0])
+		return (0);
+	while (str[i])
+	{
+		if (!ft_isdigit(str[i]))
+			return (0);
+		i++;
+	}
+	if (atoi(str) <= 0)
+		return (0);
+	return (1);
+}
+
+static int	check_scheduler(char *str)
+{
+	if (strcmp(str, "fifo") != 0 && strcmp(str, "edf") != 0)
+		return (0);
+	return (1);
+}
+
 int	parse_int(char **argv)
 {
 	int	i;
-	int	j;
-	int	value;
 
 	i = 1;
 	while (i <= 7)
 	{
-		j = 0;
-		while (argv[i][j])
+		if (!is_positive_number(argv[i]))
 		{
-			if (!ft_isdigit(argv[i][j]))
-			{
-				printf("Error with argument must be an integer\n");
-				return (0);
-			}
-			value = atoi(argv[i]);
-			if (value <= 0)
-			{
-				printf("Error with value must be positive\n");
-				return (0);
-			}
-			j++;
+			printf("Error: arguments must be positive integers\n");
+			return (0);
 		}
 		i++;
 	}
-	if (strcmp(argv[8], "fifo") != 0 && strcmp(argv[8], "edf") != 0)
+	if (!check_scheduler(argv[8]))
 	{
-		printf("Error with scheduler choice\n");
+		printf("Error: scheduler must be 'fifo' or 'edf'\n");
 		return (0);
 	}
 	return (1);
