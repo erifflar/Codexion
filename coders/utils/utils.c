@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 12:03:10 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/17 19:23:07 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/18 15:58:33 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,17 @@ int	print(char *message, t_coder *code)
 	struct timeval	now;
 	long			time;
 
+	pthread_mutex_lock(&code->prog->print_mutex);
+	if (get_stop(code->prog) && strcmp(message, "burned out") != 0)
+	{
+		pthread_mutex_unlock(&code->prog->print_mutex);
+		return (0);
+	}
 	gettimeofday(&now, NULL);
 	time = (now.tv_sec - code->prog->start_time.tv_sec) * 1000
 		+ (now.tv_usec - code->prog->start_time.tv_usec) / 1000;
 	printf("%ld %d %s\n", time, code->id, message);
-	fflush(stdout);
+	pthread_mutex_unlock(&code->prog->print_mutex);
 	return (1);
 }
 

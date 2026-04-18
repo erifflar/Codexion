@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/28 16:43:23 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/17 19:06:29 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/18 15:51:38 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,10 @@ int	validate_compiling(t_coder *cod, t_program *prog)
 	validate = 0;
 	while (i < j)
 	{
+		pthread_mutex_lock(&prog->stop_mutex);
 		if ((cod[i].compiled >= prog->number_of_compiles_required))
 			validate++;
+		pthread_mutex_unlock(&prog->stop_mutex);
 		i++;
 	}
 	if (validate == prog->number_of_coders)
@@ -37,8 +39,10 @@ long	get_time_diff(t_program *prog, int i, struct timeval now)
 	long	sec;
 	long	usec;
 
+	pthread_mutex_lock(&prog->stop_mutex);
 	sec = now.tv_sec - prog->coders[i].last_compiled_time.tv_sec;
 	usec = now.tv_usec - prog->coders[i].last_compiled_time.tv_usec;
+	pthread_mutex_unlock(&prog->stop_mutex);
 	return (sec * 1000 + usec / 1000);
 }
 

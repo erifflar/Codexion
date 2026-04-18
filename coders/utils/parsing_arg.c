@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:47 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/18 15:10:32 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/18 16:16:31 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,6 @@ static int	is_positive_number(char *str)
 			return (0);
 		i++;
 	}
-	if (atoi(str) <= 0)
-		return (0);
 	return (1);
 }
 
@@ -50,6 +48,11 @@ int	parse_int(char **argv)
 			return (0);
 		}
 		i++;
+	}
+	if (atoi(argv[1]) <= 0)
+	{
+		printf("Error: number of coders must be greater than 0\n");
+		return (0);
 	}
 	if (!check_scheduler(argv[8]))
 	{

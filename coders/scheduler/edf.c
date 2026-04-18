@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/17 19:19:32 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/18 16:21:38 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,6 +102,8 @@ void	*edf(void *arg)
 	code = (t_coder *)arg;
 	if (code->id % 2 == 0)
 		usleep(1000);
+	if (code->prog->number_of_coders == 1)
+		return (one_coder_edf(code));
 	while (get_stop(code->prog) == 0)
 	{
 		if (take_dongle_edf(code, code->dongle_l) == -1)
