@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/27 11:25:40 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/18 15:53:57 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/18 20:37:21 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,5 @@ t_program	*fill_program(char **argv)
 	gettimeofday(&prog->start_time, NULL);
 	pthread_mutex_init(&prog->stop_mutex, NULL);
 	pthread_mutex_init(&prog->print_mutex, NULL);
-	pthread_create(&prog->main_thread, NULL, monitoring, prog);
 	return (prog);
 }

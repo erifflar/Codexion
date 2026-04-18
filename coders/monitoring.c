@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/28 16:43:23 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/18 15:51:38 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/18 20:54:22 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,7 @@ void	*monitoring(void *arg)
 			stop_prog(prog);
 			return (NULL);
 		}
+		usleep(1000);
 	}
 	return (NULL);
 }

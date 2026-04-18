@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:43 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/18 15:50:03 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/18 20:10:51 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int	main(int argc, char **argv)
 		main_prog = fill_program(argv);
 		if (!main_prog)
 		{
-			fprintf(stderr, "Error: allocation failed\n");
+			printf("Error: allocation failed\n");
 			return (1);
 		}
 		init_threads(main_prog);

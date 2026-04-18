@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:28:14 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/17 19:24:27 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/18 21:05:16 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,8 @@ void	init_threads(t_program *prog)
 	int	i;
 
 	i = 0;
-	while (i != prog->number_of_coders)
+	pthread_create(&prog->main_thread, NULL, monitoring, prog);
+	while (i < prog->number_of_coders)
 	{
 		pthread_create(&prog->coders[i].thread_of_the_coding_man,
 			NULL,
@@ -33,9 +34,9 @@ void	join_threads(t_program *prog)
 	int	i;
 
 	i = -1;
-	pthread_join(prog->main_thread, NULL);
-	while (++i != prog->number_of_coders)
+	while (++i < prog->number_of_coders)
 	{
 		pthread_join(prog->coders[i].thread_of_the_coding_man, NULL);
 	}
+	pthread_join(prog->main_thread, NULL);
 }
