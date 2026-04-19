@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:28:14 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/18 21:05:16 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/19 14:09:14 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ void	init_threads(t_program *prog)
 			NULL,
 			choose_scheduler,
 			&prog->coders[i]);
-		usleep(100);
 		i++;
 	}
 }

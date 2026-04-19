@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:31 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/18 16:20:23 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/19 14:00:06 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,5 +108,6 @@ int			handle_cooldown(t_dongle *dong, t_coder *code);
 int			handle_edf_cooldown(t_dongle *dong, t_coder *code);
 void		*one_coder_fifo(t_coder *code);
 void		*one_coder_edf(t_coder *code);
+void		better_usleep(long long ms, t_program *prog);
 
 #endif

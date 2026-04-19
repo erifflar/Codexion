@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 09:32:09 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/18 21:08:44 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/19 14:07:21 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	routine_fifo(t_coder *code)
 	if (get_stop(code->prog))
 		return (0);
 	print("is compiling", code);
-	usleep(code->prog->time_to_compile * 1000);
+	better_usleep(code->prog->time_to_compile, code->prog);
 	if (get_stop(code->prog))
 		return (0);
 	pthread_mutex_lock(&code->prog->stop_mutex);
@@ -29,12 +29,12 @@ int	routine_fifo(t_coder *code)
 	if (get_stop(code->prog))
 		return (0);
 	print("is debugging", code);
-	usleep(code->prog->time_to_debug * 1000);
+	better_usleep(code->prog->time_to_debug, code->prog);
 	if (get_stop(code->prog))
 		return (0);
 	code->debugging++;
 	print("is refactoring", code);
-	usleep(code->prog->time_to_refactor * 1000);
+	better_usleep(code->prog->time_to_refactor, code->prog);
 	if (get_stop(code->prog))
 		return (0);
 	code->refactoring++;
@@ -43,11 +43,10 @@ int	routine_fifo(t_coder *code)
 
 int	routine_edf(t_coder *code)
 {
-	usleep(1000);
 	if (get_stop(code->prog))
 		return (1);
 	print("is compiling", code);
-	usleep(code->prog->time_to_compile * 1000);
+	better_usleep(code->prog->time_to_compile, code->prog);
 	pthread_mutex_lock(&code->prog->stop_mutex);
 	code->compiled++;
 	gettimeofday(&code->last_compiled_time, NULL);
@@ -57,12 +56,12 @@ int	routine_edf(t_coder *code)
 	if (get_stop(code->prog))
 		return (1);
 	print("is debugging", code);
-	usleep(code->prog->time_to_debug * 1000);
+	better_usleep(code->prog->time_to_debug, code->prog);
 	if (get_stop(code->prog))
 		return (1);
 	code->debugging++;
 	print("is refactoring", code);
-	usleep(code->prog->time_to_refactor * 1000);
+	better_usleep(code->prog->time_to_refactor, code->prog);
 	if (get_stop(code->prog))
 		return (1);
 	code->refactoring++;

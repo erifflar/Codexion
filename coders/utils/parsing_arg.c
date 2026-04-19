@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 10:44:47 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/18 18:57:30 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/19 14:01:56 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,24 @@ static int	check_scheduler(char *str)
 	if (strcmp(str, "fifo") != 0 && strcmp(str, "edf") != 0)
 		return (0);
 	return (1);
+}
+
+void	better_usleep(long long ms, t_program *prog)
+{
+	long long	start;
+
+	start = get_time_simulation(prog);
+	while (get_time_simulation(prog) - start < ms)
+	{
+		pthread_mutex_lock(&prog->stop_mutex);
+		if (prog->stop)
+		{
+			pthread_mutex_unlock(&prog->stop_mutex);
+			return ;
+		}
+		pthread_mutex_unlock(&prog->stop_mutex);
+		usleep(500);
+	}
 }
 
 int	parse_int(char **argv)
