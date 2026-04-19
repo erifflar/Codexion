@@ -6,7 +6,7 @@
 /*   By: erifflar <erifflar@student.42lehavre.fr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:01:07 by erifflar          #+#    #+#             */
-/*   Updated: 2026/04/18 19:01:35 by erifflar         ###   ########.fr       */
+/*   Updated: 2026/04/19 15:34:40 by erifflar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,17 +23,18 @@ int	insert_in_queue_edf(t_dongle *dong, t_coder *code)
 	new_q->coder_id = code->id;
 	new_q->deadline = get_deadline(code);
 	new_q->next = NULL;
-	if (!dong->coders_queue_edf
-		|| new_q->deadline < dong->coders_queue_edf->deadline)
-	{
-		new_q->next = dong->coders_queue_edf;
+	if (!dong->coders_queue_edf)
 		dong->coders_queue_edf = new_q;
-	}
 	else
 	{
 		temp = dong->coders_queue_edf;
-		while (temp->next && temp->next->deadline <= new_q->deadline)
+		while (temp->next
+			&& (temp->next->deadline < new_q->deadline
+				|| (temp->next->deadline == new_q->deadline
+					&& temp->next->coder_id > new_q->coder_id)))
+		{
 			temp = temp->next;
+		}
 		new_q->next = temp->next;
 		temp->next = new_q;
 	}
